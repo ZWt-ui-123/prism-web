@@ -6,8 +6,8 @@
 - 在线演示：https://zhizheng-research.app.workbuddy.host/?sharecode=HX4C7QUSPC
 - 本地可推送目录：`C:/Users/Admin/Desktop/workspace/prism-web-opensource`
 - 建议仓库名：`prism-web`
-- 建议仓库描述：`知衡 Prism：带条件、证据与出处校验的知乎研究工作台。`
-- 开源许可证：建议在 GitHub/Gitee 创建仓库时选择 `MIT License`；如用于赛事商业转化评估，可选 `Apache-2.0`。
+- 仓库描述：`知衡 Prism：带条件、证据与出处校验的知乎研究工作台。`
+- 开源许可证：仓库已包含 `LICENSE`（MIT License）；如用于赛事商业转化评估，可在后续分支改用 `Apache-2.0`。
 
 > 本项目是 Node.js HTTP 服务 + React 前端，不是纯静态站。GitHub Pages / Gitee Pages 只能放静态文件，不能运行后端、SQLite 和 `/api`，因此不要把 Pages 当作正式部署地址。正式体验使用上面的在线演示链接。
 
