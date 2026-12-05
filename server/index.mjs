@@ -225,7 +225,7 @@ const server=http.createServer(async(req,res)=>{
  try{
  guardRequest(req,[port,5178]);
  if(storage.level==='readonly'&&!['GET','HEAD','OPTIONS'].includes(req.method)){
-  throw error('当前存储为只读：写操作已禁用，避免把评审数据误报为已保存。请挂载可写目录后重启。',503);
+  throw error('当前存储为只读：写操作已禁用，避免把研究数据误报为已保存。请挂载可写目录后重启。',503);
  }
  const url=new URL(req.url,'http://127.0.0.1');const path=url.pathname;
  // 额度护栏：仅对真实消耗知乎额度的接口计数。超限返回 429 并如实说明原因，
@@ -486,7 +486,7 @@ const server=http.createServer(async(req,res)=>{
   const rows=store.db.prepare('SELECT id,left_id,right_id,question,answer,created_at FROM compare_notes WHERE left_id=? OR right_id=? ORDER BY created_at DESC LIMIT 20').all(left,left);
   return send(res,200,rows);
  }
- // ── OAuth 登录（黑客松赛事应用）──
+ // ── OAuth 登录（知乎开放平台应用）──
  if(path==='/api/oauth/status'&&req.method==='GET'){
   const cfg=oauthConfig();
   const active=Boolean(oauthSession&&oauthSession.expiresAt>Date.now());
@@ -497,7 +497,7 @@ const server=http.createServer(async(req,res)=>{
    loggedIn:active,
    user:active?oauthSession.user:null,
    expiresAt:active?new Date(oauthSession.expiresAt).toISOString():null,
-   note:'授权回调不返回 state，当前无法完成标准 CSRF 校验；仅适用于本机单用户演示。'
+   note:'授权回调不返回 state，当前无法完成标准 CSRF 校验；仅适用于本机单用户使用场景。'
   });
  }
  if(path==='/api/oauth/authorize'&&req.method==='GET'){

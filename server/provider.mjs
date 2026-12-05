@@ -185,8 +185,8 @@ export async function quota(secret) {
 }
 
 /**
- * 检索 single-flight：公网部署后多人可能同时提交同一问题（例如评委按介绍页示例
- * 依次点击），每次都会按分支数真实消耗 zhihu_search / global_search 额度。
+ * 检索 single-flight：公网部署后多人可能同时提交同一问题（例如多人同时点开
+ * 首页示例），每次都会按分支数真实消耗 zhihu_search / global_search 额度。
  * 这里对「完全相同的检索参数」做并发去重：进行中的请求被复用，不额外计费。
  *
  * 只去重「同时进行中」的请求，不缓存已完成结果——检索结果具有时效性，
@@ -819,7 +819,7 @@ export async function creatorComments(secret, url, offset = 0, limit = 20, order
   };
 }
 
-/* ─────────── OAuth（黑客松赛事应用） ─────────── */
+/* ─────────── OAuth（知乎开放平台应用） ─────────── */
 const OAUTH_BASE = 'https://openapi.zhihu.com';
 
 export function oauthConfig() {
@@ -836,7 +836,7 @@ export function oauthConfig() {
 
 export function oauthAuthorizeURL(state) {
   const cfg = oauthConfig();
-  if (!cfg.configured) throw error('未配置赛事 OAuth 凭证（ZHIHU_OAUTH_APP_ID / ZHIHU_OAUTH_APP_KEY / ZHIHU_OAUTH_REDIRECT_URI），登录不可用。', 503);
+  if (!cfg.configured) throw error('未配置 OAuth 凭证（ZHIHU_OAUTH_APP_ID / ZHIHU_OAUTH_APP_KEY / ZHIHU_OAUTH_REDIRECT_URI），登录不可用。', 503);
   const u = new URL('/authorize', OAUTH_BASE);
   u.searchParams.set('redirect_uri', cfg.redirect);
   u.searchParams.set('app_id', cfg.appId);
@@ -848,7 +848,7 @@ export function oauthAuthorizeURL(state) {
 
 export async function oauthExchange(code) {
   const cfg = oauthConfig();
-  if (!cfg.configured) throw error('未配置赛事 OAuth 凭证，无法换取令牌。', 503);
+  if (!cfg.configured) throw error('未配置 OAuth 凭证，无法换取令牌。', 503);
   if (!code) throw error('缺少授权码', 400);
   const body = new URLSearchParams({
     app_id: cfg.appId,

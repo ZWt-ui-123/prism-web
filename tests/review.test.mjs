@@ -29,14 +29,14 @@ test('审核：新建成果默认草稿，版本 0，出处分层为 rule/未审
 test('审核：合法流转并记录完整历史', () => {
   const {db, ws} = fresh();
   const {art} = makeArtifact(ws);
-  const a1 = ws.transitionArtifact(art.id, {to: 'pending', expectedVersion: 0, actor: '评审甲'});
+  const a1 = ws.transitionArtifact(art.id, {to: 'pending', expectedVersion: 0, actor: '审核甲'});
   assert.equal(a1.review.status, 'pending');
   assert.equal(a1.review.version, 1);
-  const a2 = ws.transitionArtifact(art.id, {to: 'approved', expectedVersion: 1, actor: '评审甲', reason: '证据充分'});
+  const a2 = ws.transitionArtifact(art.id, {to: 'approved', expectedVersion: 1, actor: '审核甲', reason: '证据充分'});
   assert.equal(a2.review.status, 'approved');
   assert.equal(a2.review.version, 2);
   assert.equal(a2.review.history.length, 2);
-  assert.equal(a2.provenance.reviewedBy, '评审甲');
+  assert.equal(a2.provenance.reviewedBy, '审核甲');
   const a3 = ws.transitionArtifact(art.id, {to: 'published', expectedVersion: 2, actor: '发布员'});
   assert.equal(a3.review.status, 'published');
   assert.throws(() => ws.transitionArtifact(art.id, {to: 'approved', expectedVersion: 3}), /允许的下一步/);

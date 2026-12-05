@@ -144,7 +144,7 @@ export function MinePage({setNotice,setError}:Props){
 
   const login=()=>{
     if(!status?.configured){
-      setNotice('知乎账号登录需要开放平台的 OAuth 应用凭证（App ID / App Key），在赛事页面创建项目后即可获取。');
+      setNotice('知乎账号登录需要开放平台的 OAuth 应用凭证（App ID / App Key），可在知乎开放平台创建应用后获取。');
       return;
     }
     window.location.href=apiUrl('/api/oauth/authorize');
@@ -156,7 +156,7 @@ export function MinePage({setNotice,setError}:Props){
   };
 
   return <main className="page mine-page">
-    <PageHeading kicker="MY ZHIHU" title="我的知乎" description="读取当前凭证所属账号的创作数据；如需代表登录用户读取关注与收藏，需要赛事 OAuth 授权。">
+    <PageHeading kicker="MY ZHIHU" title="我的知乎" description="读取当前凭证所属账号的创作数据；如需代表登录用户读取关注与收藏，需要 OAuth 授权。">
       <button className="button secondary" onClick={()=>void loadStatus()} disabled={statusLoading}><RefreshCw size={15}/>{statusLoading?'检查中…':'刷新状态'}</button>
     </PageHeading>
 

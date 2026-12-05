@@ -206,7 +206,7 @@ function App(){
   const runtimeBanner=health&&health.status!=='ok'
     ? [quotaIssue?'共享额度存储不可用，计费请求会被拒绝；请检查 Redis 连接。':null,
        health.status==='unhealthy'?'存储为只读：写操作已禁用，请挂载可写目录后重启。':null,
-       health.status==='degraded'&&!quotaIssue?'存储持久性尚未验证：重启可能丢失评审数据，请及时导出台账。':null]
+       health.status==='degraded'&&!quotaIssue?'存储持久性尚未验证：重启可能丢失研究数据，请及时导出台账。':null]
       .filter(Boolean).join(' ')
     : '';
   return <div className="app-shell">
