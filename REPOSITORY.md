@@ -242,8 +242,8 @@ PLAYWRIGHT_CHROMIUM="<浏览器路径>" node scripts/ui-audit.mjs http://127.0.0
 
 ```text
 项目名称：知衡 Prism
-GitHub 仓库：https://github.com/<你的用户名>/prism-web
-Gitee 仓库：https://gitee.com/<你的用户名>/prism-web
+GitHub 仓库：https://github.com/ZWt-ui-123/prism-web
+Gitee 仓库：未创建（可选）
 在线演示：https://zhizheng-research.app.workbuddy.host/?sharecode=HX4C7QUSPC
 
 项目简介：知衡 Prism 是一个不编造引用的研究工作台，将知乎真实回答整理为带适用条件、证据位置和可追溯来源的判断地图。系统以“原文切片严格等于引用”为架构不变量，失败时明确报错，不使用演示数据冒充真实结果。
