@@ -1,0 +1,13 @@
+import {chromium} from '@playwright/test';
+import {mkdirSync} from 'node:fs';
+mkdirSync('previews',{recursive:true});
+const browser=await chromium.launch({executablePath:'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',headless:true});
+const page=await browser.newPage({viewport:{width:1440,height:1060},deviceScaleFactor:1});
+await page.goto('http://127.0.0.1:4318');await page.getByText('本地服务已连接').waitFor();
+await page.screenshot({path:'previews/home.png',fullPage:true});
+await page.getByRole('button',{name:'开启一次认知探索'}).click();await page.getByRole('tab',{name:'主张与证据'}).waitFor();
+await page.screenshot({path:'previews/workspace.png',fullPage:true});
+await page.getByRole('tab',{name:'分歧对照'}).click();await page.screenshot({path:'previews/compare.png',fullPage:true});
+await page.getByRole('button',{name:'学习空间',exact:true}).click();await page.screenshot({path:'previews/learning.png',fullPage:true});
+await page.setViewportSize({width:390,height:844});await page.getByRole('button',{name:'切换导航'}).click();await page.getByRole('button',{name:'发现与探索',exact:true}).click();await page.screenshot({path:'previews/mobile.png',fullPage:true});
+await browser.close();console.log('Saved 5 actual browser previews.');

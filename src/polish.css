@@ -1,0 +1,304 @@
+/* ═══════════════════════════════════════════════════
+   Motion & Micro-Interactions Layer
+   惊艳动态效果 · 3D 交互 · 滚动叙事 · 动态排版
+   ═══════════════════════════════════════════════════ */
+
+/* ── Stagger entrance: cards cascade in ── */
+.topic-list > *, .claim-list > *, .learning-tasks > *,
+.quick-grid > button, .gap-card, .relation-card {
+  animation:card-enter 0.6s var(--ease) both;
+}
+.topic-list > *:nth-child(1), .claim-list > *:nth-child(1),
+.learning-tasks > *:nth-child(1), .gap-card:nth-child(1) { animation-delay:0ms; }
+.topic-list > *:nth-child(2), .claim-list > *:nth-child(2),
+.learning-tasks > *:nth-child(2), .gap-card:nth-child(2) { animation-delay:60ms; }
+.topic-list > *:nth-child(3), .claim-list > *:nth-child(3),
+.learning-tasks > *:nth-child(3), .gap-card:nth-child(3) { animation-delay:120ms; }
+.topic-list > *:nth-child(4), .claim-list > *:nth-child(4),
+.learning-tasks > *:nth-child(4), .gap-card:nth-child(4) { animation-delay:180ms; }
+.topic-list > *:nth-child(5), .claim-list > *:nth-child(5),
+.learning-tasks > *:nth-child(5) { animation-delay:240ms; }
+.quick-grid > button:nth-child(1) { animation-delay:0ms; }
+.quick-grid > button:nth-child(2) { animation-delay:80ms; }
+.quick-grid > button:nth-child(3) { animation-delay:160ms; }
+.quick-grid > button:nth-child(4) { animation-delay:240ms; }
+
+@keyframes card-enter {
+  from { opacity:0; transform:translateY(28px) scale(0.96); }
+  to   { opacity:1; transform:translateY(0) scale(1); }
+}
+
+/* ── 3D tilt on hover (via JS class) ── */
+.tilt-card {
+  transition:transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
+  transform-style:preserve-3d;
+}
+.tilt-card:hover {
+  box-shadow:0 20px 60px rgba(26,21,16,0.12);
+}
+
+/* ── Magnetic button effect ── */
+.magnetic {
+  transition:transform 0.3s var(--ease-spring);
+}
+
+/* ── Hero gradient shimmer ── */
+.hero h1 span {
+  background-size:200% 200%;
+  animation:hero-gradient 8s ease-in-out infinite;
+}
+@keyframes hero-gradient {
+  0%,100% { background-position:0% 50%; }
+  50%     { background-position:100% 50%; }
+}
+
+/* ── Hero art parallax on hover ── */
+.hero-art { perspective:1000px; }
+.art-card {
+  transition:all 0.6s var(--ease-spring) !important;
+}
+.hero-art:hover .art-front {
+  transform:rotate(2deg) translateZ(30px) scale(1.04) !important;
+}
+.hero-art:hover .art-back {
+  transform:rotate(-6deg) translateZ(15px) scale(1.02) !important;
+}
+
+/* ── Organic blob breathing ── */
+.hero-art::before,
+.hero-art::after {
+  transition:transform 0.8s var(--ease);
+}
+.hero-art:hover::before {
+  transform:scale(1.08) rotate(3deg);
+}
+.hero-art:hover::after {
+  transform:scale(0.92) rotate(-5deg);
+}
+
+/* ── Text reveal on scroll ── */
+@supports (animation-timeline:view()) {
+  .claim-card, .topic-card, .relation-card, .gap-card,
+  .learning-task, .path-step, .settings-card, .hot-topic-item,
+  .quick-grid button, .archive-list article, .sensitivity-cluster {
+    animation:scroll-reveal linear both;
+    animation-timeline:view();
+    animation-range:entry 0% entry 30%;
+  }
+  @keyframes scroll-reveal {
+    from { opacity:0; transform:translateY(40px) rotate(0.5deg); }
+    to   { opacity:1; transform:translateY(0) rotate(0); }
+  }
+}
+
+/* ── Progress bar shimmer ── */
+.progress-track span {
+  position:relative; overflow:hidden;
+}
+.progress-track span::after {
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  animation:progress-shimmer 2s infinite;
+}
+@keyframes progress-shimmer {
+  from { transform:translateX(-100%); }
+  to   { transform:translateX(100%); }
+}
+
+/* ── Tab indicator morph ── */
+.workspace-tabs button { position:relative; }
+.workspace-tabs button.active {
+  animation:tab-morph 0.3s var(--ease-spring);
+}
+@keyframes tab-morph {
+  0%   { transform:scale(0.95); opacity:0.7; }
+  60%  { transform:scale(1.02); }
+  100% { transform:scale(1); opacity:1; }
+}
+
+/* ── Claim card hover glow ring ── */
+.claim-card::after {
+  content:''; position:absolute; inset:-1px;
+  border-radius:inherit;
+  border:2px solid var(--primary);
+  opacity:0;
+  transition:opacity 0.3s;
+  pointer-events:none;
+}
+.claim-card:hover::after { opacity:0.15; }
+.claim-card.selected::after { opacity:0.25; }
+
+/* ── Number scale on hover ── */
+.claim-card:hover .claim-number {
+  color:var(--primary);
+  transform:scale(1.15);
+  transition:all 0.2s var(--ease-spring);
+}
+
+/* ── Evidence quote highlight animation ── */
+.evidence-panel mark {
+  animation:mark-highlight 0.6s var(--ease);
+}
+@keyframes mark-highlight {
+  0%   { background:rgba(192,114,42,0.4); transform:scale(1.03); }
+  50%  { background:rgba(192,114,42,0.25); }
+  100% { background:var(--accent-bg); transform:scale(1); }
+}
+
+/* ── Empty state idle float ── */
+.empty-state svg {
+  animation:idle-float 4s ease-in-out infinite;
+}
+@keyframes idle-float {
+  0%,100% { transform:translateY(0) rotate(0); }
+  33%     { transform:translateY(-10px) rotate(2deg); }
+  66%     { transform:translateY(-5px) rotate(-1deg); }
+}
+
+/* ── Graph branch slide ── */
+.graph-branches button {
+  transition:all 0.3s var(--ease) !important;
+}
+.graph-branches button:hover {
+  transform:translateX(10px) scale(1.01) !important;
+  box-shadow:var(--shadow-sm);
+}
+
+/* ── Button press feedback ── */
+.primary:active, .send:active, .new-exploration:active {
+  transition-duration:80ms;
+}
+
+/* ── Focus ring ── */
+button:focus-visible, a:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible {
+  outline:3px solid var(--primary);
+  outline-offset:2px;
+  border-radius:var(--r-xs);
+}
+
+/* ── Toast slide ── */
+.toast { animation:toast-slide 0.5s var(--ease-spring); }
+@keyframes toast-slide {
+  from { opacity:0; transform:translateY(24px) scale(0.9); }
+  to   { opacity:1; transform:translateY(0) scale(1); }
+}
+
+/* ── Loading spinner variation ── */
+.spin { animation:spin 0.8s linear infinite; }
+@keyframes spin { from{transform:rotate(0)} to{transform:rotate(360deg)} }
+
+/* ── Floating tag micro-animation ── */
+.floating-tag {
+  transition:all 0.3s var(--ease-spring) !important;
+}
+.floating-tag:hover {
+  transform:translateY(-4px) scale(1.05) !important;
+  box-shadow:var(--shadow-md);
+}
+
+/* ── Smooth page transitions ── */
+.page {
+  animation:page-enter 0.5s var(--ease);
+}
+@keyframes page-enter {
+  from { opacity:0; transform:translateY(20px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+/* ── Section heading underline reveal ── */
+.section-heading h2 {
+  position:relative;
+}
+.section-heading h2::after {
+  content:''; display:block;
+  width:32px; height:3px;
+  background:var(--grad-primary);
+  border-radius:2px;
+  margin-top:8px;
+  animation:underline-grow 0.6s var(--ease) 0.3s both;
+}
+@keyframes underline-grow {
+  from { width:0; opacity:0; }
+  to   { width:32px; opacity:1; }
+}
+
+/* ── Noise texture overlay (subtle grain) ── */
+.app-shell::before {
+  content:''; position:fixed; inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.015'/%3E%3C/svg%3E");
+  background-repeat:repeat;
+  pointer-events:none;
+  z-index:0;
+  opacity:0.4;
+}
+/* 只提升主内容层，不能覆盖侧栏的 fixed 定位 */
+.main-shell { position:relative; z-index:1; }
+
+/* ── Selection style ── */
+::selection {
+  background:var(--primary);
+  color:#fff;
+}
+.muted { color:var(--text-3); }
+
+/* ── Smooth scroll-linked parallax (hero art) ── */
+@supports (animation-timeline:view()) {
+  .hero-art {
+    animation:hero-parallax linear both;
+    animation-timeline:view();
+    animation-range:entry 0% exit 100%;
+  }
+  @keyframes hero-parallax {
+    from { transform:translateY(30px) scale(0.97); }
+    to   { transform:translateY(-10px) scale(1); }
+  }
+}
+
+/* ── Interactive card border animation ── */
+.topic-card, .claim-card, .relation-card, .gap-card,
+.settings-card, .learning-task {
+  position:relative;
+  overflow:hidden;
+}
+.topic-card::before, .claim-card::before {
+  transition:opacity 0.3s;
+}
+
+/* ── Quick icon hover bounce ── */
+.quick-grid button:hover .quick-icon {
+  animation:icon-bounce 0.5s var(--ease-spring);
+}
+@keyframes icon-bounce {
+  0%   { transform:scale(1); }
+  40%  { transform:scale(1.15) rotate(-3deg); }
+  70%  { transform:scale(0.95) rotate(1deg); }
+  100% { transform:scale(1) rotate(0); }
+}
+
+/* ── Input focus glow ── */
+.composer-input input:focus ~ .send {
+  box-shadow:0 0 0 4px var(--primary-glow), 0 4px 16px rgba(45,40,104,0.2);
+}
+
+/* ── Link arrow animation ── */
+.text-button svg, .claim-footer button svg {
+  transition:transform 0.2s var(--ease-spring);
+}
+.text-button:hover svg, .claim-footer button:hover svg {
+  transform:translateX(3px);
+}
+
+/* ── Pill hover ── */
+/* pill 是状态徽章，不是按钮：不加 hover 反馈，避免"看起来能点但点不动"。
+   真正可点击的徽章一律用 <button> 并自带 hover（如首页体检统计、成果徽章）。 */
+
+/* ── Reduced motion ── */
+@media (prefers-reduced-motion:reduce) {
+  *, *::before, *::after {
+    animation-duration:0.01ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:0.01ms !important;
+    scroll-behavior:auto !important;
+  }
+}

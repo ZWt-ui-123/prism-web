@@ -1,0 +1,57 @@
+/* ═══ 全局交互与动效升级 ═══
+   原则：只动 transform/opacity；周期 >3s 才叫呼吸；
+   入场 ≤400ms；reduced-motion 全量降级为终态。 */
+
+/* 页面切换：条件渲染触发一次轻入场 */
+@keyframes page-in { from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:none} }
+.page { animation:page-in .38s var(--ease) both; }
+
+/* Suspense 懒加载占位 */
+.page-suspense {
+  display:flex; align-items:center; justify-content:center; gap:10px;
+  min-height:50vh; color:var(--text-3); font-size:13px;
+}
+.page-suspense svg { color:var(--primary); }
+
+/* 统一按压反馈：只对可点击元素，不干扰已有 hover 位移 */
+.primary:not(:disabled):active,
+.button:not(:disabled):active,
+.icon-btn:active,
+.tool-card:active,
+.quick-grid button:active { transform:scale(.97); }
+
+/* 统一焦点态：键盘可见，鼠标不显 */
+button:focus-visible, a:focus-visible, [tabindex]:focus-visible,
+input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible {
+  outline:2px solid var(--primary-2); outline-offset:2px; border-radius:4px;
+}
+
+/* 骨架屏：替代部分裸 spinner，减少布局跳动 */
+@keyframes skeleton { to{background-position:-200% 0} }
+.skeleton {
+  background:linear-gradient(90deg,var(--surface-2) 25%,var(--surface-3) 50%,var(--surface-2) 75%);
+  background-size:200% 100%;
+  animation:skeleton 1.4s linear infinite;
+  border-radius:var(--r-sm);
+}
+
+/* toast 与横幅更柔和的出入场 */
+@keyframes toast-in { from{opacity:0; transform:translateY(10px) scale(.98)} to{opacity:1; transform:none} }
+.toast { animation:toast-in .3s var(--ease) both; }
+@keyframes banner-in { from{opacity:0; transform:translateY(-6px)} to{opacity:1; transform:none} }
+.error-banner, .busy-banner { animation:banner-in .28s var(--ease) both; }
+
+/* 可折叠区块通用过渡（侧栏组 / 首页面板共用原则） */
+.collapsible { display:grid; grid-template-rows:0fr; transition:grid-template-rows .3s var(--ease); }
+.collapsible.open { grid-template-rows:1fr; }
+.collapsible > * { overflow:hidden; min-height:0; }
+
+/* reduced-motion：一切动效直达终态 */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration:.01ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.01ms !important;
+  }
+  html { scroll-behavior:auto !important; }
+}
